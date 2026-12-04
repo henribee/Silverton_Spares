@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools==75.8.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wayfair-ingest"
+version = "0.1.0"
+description = "Wayfair Partner API → Postgres staging loader (catalog/inventory first)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "httpx==0.28.1",
+  "psycopg[binary]==3.2.4",
+  "python-dotenv==1.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==8.3.4",
+  "respx==0.22.0",
+]
+
+[project.scripts]
+wayfair-ingest = "wayfair_ingest.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["wayfair_ingest*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,39 @@
+{
+  "data": {
+    "supplierCatalogItems": {
+      "paginationInfo": {
+        "page": 1,
+        "pageSize": 30,
+        "hasNextPage": true,
+        "totalCount": 2
+      },
+      "supplier": {
+        "supplierId": "2603",
+        "supplierName": "Test Supplier"
+      },
+      "catalogItems": [
+        {
+          "supplierPartNumber": "PART-A",
+          "catalogItemStatus": "LIVE",
+          "url": "https://www.wayfair.com/example/part-a",
+          "marketContext": {
+            "locale": "en-US",
+            "country": "US",
+            "brand": "WF",
+            "channel": "WAYFAIR",
+            "segment": "CONSUMER"
+          },
+          "class": {
+            "classId": 3,
+            "className": "Accent Chairs"
+          },
+          "listings": [
+            { "listingId": "L-1", "isLive": true }
+          ],
+          "customerEmail": "should-be-ignored@example.com",
+          "shipTo": { "name": "Jane Doe", "address1": "1 Main St" }
+        }
+      ]
+    }
+  }
+}
