@@ -1,0 +1,31 @@
+{
+  "data": {
+    "InventorySummaryList": {
+      "next_cursor": null,
+      "nodes": [
+        {
+          "supplierPartNumber": "PART-A",
+          "sku": "WF-SKU-1",
+          "productName": "Accent Chair",
+          "manufacturerPartId": "MFG-1",
+          "options": "Blue",
+          "inventoryPosition": {
+            "totalQuantityOnHand": 12,
+            "warehouses": [
+              {
+                "warehouseId": "WH-1",
+                "quantityOnHand": 12,
+                "address": "99 Warehouse Rd",
+                "phone": "555-0100"
+              }
+            ]
+          },
+          "customer": {
+            "name": "Should Drop",
+            "email": "drop@example.com"
+          }
+        }
+      ]
+    }
+  }
+}
