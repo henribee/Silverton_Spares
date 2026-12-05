@@ -10,7 +10,7 @@ Phone-scanned and barcode reader-scanned inventory for furniture spare parts. Se
 3. Load seed CSVs from `supabase/seed/` (import order in its README)
 4. Run the phone app from `app/` (`npm install`, copy `env.example` to `.env.local`, set `SUPABASE_ANON_KEY`, `npm run dev`)
 
-The phone app is the Cloudflare Pages site in `app/`. Build command `npm run build`, output `dist`. Set `SUPABASE_URL` and `SUPABASE_ANON_KEY` as Pages build variables.
+The phone app is the Cloudflare Worker in `app/`. Build command `npm run build`, deploy command `npx wrangler deploy`. The built files are in `dist`, named by `app/wrangler.jsonc`. Set `SUPABASE_URL` and `SUPABASE_ANON_KEY` as build variables.
 
 ## Environment variables (names only, never values)
 - `SUPABASE_URL`

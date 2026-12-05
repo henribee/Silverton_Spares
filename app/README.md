@@ -1,6 +1,6 @@
 # Silverton Spares app
 
-Phone site for receiving and viewing spare-parts stock. It is a Vite app deployed on Cloudflare Pages. Staff open it in the phone browser or add it to the home screen.
+Phone site for receiving and viewing spare-parts stock. It is a Vite app deployed as a Cloudflare Worker with static assets. Staff open it in the phone browser or add it to the home screen.
 
 ## Local
 
@@ -16,11 +16,13 @@ npm install
 npm run dev
 ```
 
-## Cloudflare Pages
+## Cloudflare Workers
+
+The dashboard build form has no output-directory field. `wrangler.jsonc` points the deploy at `./dist`.
 
 - Root directory: `app`
 - Build command: `npm run build`
-- Output directory: `dist`
+- Deploy command: `npx wrangler deploy`
 - Build environment variables: `SUPABASE_URL`, `SUPABASE_ANON_KEY`
 
 Do not set `SUPABASE_SERVICE_ROLE_KEY` on this project.
