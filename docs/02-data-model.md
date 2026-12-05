@@ -5,16 +5,16 @@ The SQL in `supabase/migrations/` is authoritative. This doc explains intent.
 | Table | Purpose |
 |---|---|
 | `profiles` | One per user: unique username (from email), active flag. Includes a `system` profile |
-| `categories` | 3-letter `category_code` (first segment of the SKU) |
-| `colors` | `color_code` (second segment). Exactly 3 characters. Includes `NON` for "no color" |
-| `sizes` | `size_code` (optional third segment, exactly 1 character) |
+| `categories` | `category_code`, 1 to 8 letters (first segment of the SKU) |
+| `colors` | `color_code`, 1 to 8 letters or digits (second segment). Includes a no-color entry |
+| `sizes` | `size_code`, optional third segment, 1 to 8 letters or digits |
 | `sources` | Factories, suppliers, OEMs: where an outside number comes from |
 | `parts` | One row per physical part. `silverton_sku` is the identity |
 | `part_aliases` | Every outside number mapped to a part. Unique on (normalized number, source) |
 | `supplier_parts` | Buying terms per part per supplier. Auto-creates an alias |
 | `products` | Furniture products. Each variant is its own independent record |
 | `part_fits_product` | Which products a part fits, plus the optional `assembly_letter` |
-| `locations` | Storage locations, hierarchical, with scannable value |
+| `locations` | Storage locations, hierarchical, with scannable value. Each warehouse has one receiving location (`location_type` `other`) for stock with no permanent bin |
 | `stock` | Current qty per (part, location). Written only by `apply_movement()` |
 | `movements` | Immutable ledger of every stock change |
 
@@ -22,7 +22,7 @@ The SQL in `supabase/migrations/` is authoritative. This doc explains intent.
 `CATEGORY-COLOR[-SIZE]-SUFFIX`, built by a trigger on insert: `HNG-BLK-M-7K4P`, or `HNG-BLK-7K4P` with no size.
 - Suffix: 4 random characters from `23456789ABCDEFGHJKMNPQRSTUVWXYZ` (31 characters, about 923,000 combinations), unique across all parts, retried on collision.
 - Category, color, size, and SKU are locked after creation. Fix mistakes by retiring the part and creating a new one.
-- Codes are uppercased automatically. Constraints: category exactly 3 letters; color exactly 3 letters or digits; size exactly 1 letter or digit.
+- Codes are uppercased automatically. Constraints: category 1 to 8 letters; color and size 1 to 8 letters or digits.
 
 ## Fitment states (`part_fits_product`)
 | State | Meaning |

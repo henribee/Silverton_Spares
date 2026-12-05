@@ -1,1 +1,12 @@
 size_code,name
+S,Small
+M,Medium
+L,Large
+T,Twin
+F,Full
+Q,Queen
+K,King
+CK,California King
+TF,Twin Over Full
+FT,Full Over Twin
+NA,No Size

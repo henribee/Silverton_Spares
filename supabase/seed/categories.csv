@@ -1,1 +1,23 @@
 category_code,name,notes
+RAIL,Rail,Metal Tube Rail
+BRKT,Bracket,Metal Bracket
+PLTE,Plate,Metal Join Plate
+LEG,Leg,Support Leg
+FOOT,Foot,Bottom Foot
+HDBD,Headboard,Bed Headboard
+FTBD,Footboard,Bed Footboard
+BPNL,Base Panel,Lower base side panel
+SUPP,Support,
+HDWR,Hardware,
+SCRW,Screw,
+BOLT,Bolt,
+SIDE,Side Panel,
+WING,Wing,Furniture Wing
+COVR,Cover,
+LIFT,Lift,Lift Mechanism
+GSLF,Gas Lift Cartridge,
+STRP,Strap,
+SLAT,Slat,Slat System
+INST,Insert
+
+

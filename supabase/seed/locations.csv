@@ -1,1 +1,14 @@
 code,name,parent_code,location_type,barcode_value
+BOS,Boston,,warehouse,BOS
+ELP,EL Paso,,warehouse,ELP
+GC,GigaCloud,,warehouse,GC
+SEA,Seattle,,warehouse,SEA
+Z-A,Zone A,SEA,zone,SEA-A
+Z-B,Zone B,SEA,zone,SEA-B
+SEA-RECV,Receiving,SEA,other,SEA-RECV
+A-001,Bin 1,Z-A,bin,SEA-A-001
+A-002,Bin 2,Z-A,bin,SEA-A-002
+B-001,Bin 1,Z-B,bin,SEA-B-001
+BOS-RECV,Receiving,BOS,other,BOS-RECV
+ELP-RECV,Receiving,ELP,other,ELP-RECV
+GC-RECV,Receiving,GC,other,GC-RECV

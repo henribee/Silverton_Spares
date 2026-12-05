@@ -20,7 +20,7 @@ flowchart TD
   L -- yes --> M["Confirmation, ready for next scan"] --> D
   L -- "insufficient stock" --> N["Show error with current qty"] --> I
 ```
-Notes: scanning matches a silverton_sku or any alias, with or without dashes. In Receive the scanned location is the destination; in Issue it is the source; in Move it is the source and a second scan sets the destination.
+Notes: scanning matches a silverton_sku or any alias, with or without dashes. In Receive the scanned location is the destination; in Issue it is the source; in Move it is the source and a second scan sets the destination. A part with no bin yet is received into that warehouse's receiving location. Putting it away is a move from receiving to the bin. Quantity at receiving counts as on hand.
 
 ## 2. Unknown code
 ```mermaid
@@ -66,3 +66,8 @@ flowchart TD
   G -- no --> I["Saved"]
 ```
 Each product is independent: copying never links the two products.
+
+## 6. Spreadsheet import
+For now the spreadsheet is parts only: category, color, optional size, and name. Import generates the silverton_sku. Products, aliases, and which part fits which product are unknown at that point and are typed in later by hand.
+
+A future factory file may import products, aliases, and fitment together once its columns are consistent across products and BOMs. Those rows will name the silverton_sku that already exists. Scanning an unknown code is separate: the scanned number is saved as an alias when that part is created.

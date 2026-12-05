@@ -18,12 +18,13 @@ Priority: **MUST** (v1), **SHOULD** (v1 if time), **LATER** (after v1). Numbers 
 - REQ-091 MUST: The suffix is 4 random characters, unique across all parts, from digits 2-9 and letters excluding I, L, and O (31 characters, 0 and 1 also excluded).
 - REQ-092 MUST: Category, color, size, and silverton_sku cannot change after creation. Mistakes are fixed by retiring the part and creating a new one.
 - REQ-093 MUST: Size is optional; when absent, the size segment is omitted.
-- REQ-094 MUST: Category (3-letter code), color (3-character code, mapped from the color name), and size (1-character code) are chosen from lookup tables with unique codes; users do not type them freehand.
+- REQ-094 MUST: Category (1 to 8 letters), color (1 to 8 letters or digits, mapped from the color name), and size (1 to 8 letters or digits) are chosen from lookup tables with unique codes; users do not type them freehand.
 - REQ-095 MUST: Parts without a meaningful color use the `NON` color entry.
 
 ## Locations
 - REQ-010 MUST: Locations have a unique code and optional parent (warehouse > zone > shelf > bin).
 - REQ-011 MUST: Each location has a scannable QR/barcode value.
+- REQ-012 MUST: Each warehouse has one receiving location (`location_type` `other`) for stock that is on hand and has no permanent bin yet. Its label text is the name (`Receiving`) without the warehouse; `barcode_value` includes the warehouse so the scan is unique. Putaway is a move from that location to a bin.
 
 ## Stock and movements
 - REQ-020 MUST: Every stock change is recorded as a movement; stock is never edited directly.
@@ -59,7 +60,7 @@ Priority: **MUST** (v1), **SHOULD** (v1 if time), **LATER** (after v1). Numbers 
 
 ## Admin and reporting
 - REQ-060 MUST: Admin screens for parts, aliases, categories, colors, sizes, locations, sources, suppliers, products, fitment.
-- REQ-061 MUST: CSV import for parts, aliases, locations, fitment.
+- REQ-061 MUST: CSV import for parts and locations. A part row needs category, color, optional size, and name. Products, aliases, and fitment are unknown when the part arrives and are entered manually afterward. A later factory file, once its product and BOM columns are consistent, may import products, aliases, and fitment onto existing silverton_skus.
 - REQ-062 SHOULD: Print location and part labels (silverton_sku as the barcode value).
 - REQ-063 MUST: Movement history per part and per location.
 - REQ-064 MUST: have an admin section to set up the warehouse location and bin structure.

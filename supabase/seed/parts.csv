@@ -1,1 +1,4 @@
 import_key,category_code,color_code,size_code,name,description,uom,reorder_point,reorder_qty,status,notes
+PPSTN024B705,RAIL,BLK,Q,Center Cross Rail,,each,,,active,fake data
+PPSTN024B706,RAIL,BLK,K,Center Cross Rail,,each,,,active,fake data
+PPSTN024,LEG,BLK,,Support Leg,,each,,,active,fake data

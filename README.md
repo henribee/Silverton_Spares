@@ -8,6 +8,9 @@ Phone-scanned and barcode reader-scanned inventory for furniture spare parts. Se
 1. Install the Supabase CLI and link the project: `supabase link --project-ref <ref>`
 2. Apply the schema: `supabase db push`
 3. Load seed CSVs from `supabase/seed/` (import order in its README)
+4. Run the phone app from `app/` (`npm install`, copy `env.example` to `.env.local`, set `SUPABASE_ANON_KEY`, `npm run dev`)
+
+The phone app is the Cloudflare Pages site in `app/`. Build command `npm run build`, output `dist`. Set `SUPABASE_URL` and `SUPABASE_ANON_KEY` as Pages build variables.
 
 ## Environment variables (names only, never values)
 - `SUPABASE_URL`
