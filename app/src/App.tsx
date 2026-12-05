@@ -1,6 +1,7 @@
 import type { Session } from '@supabase/supabase-js'
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { Scanner } from './components/Scanner'
+import { UnknownCode } from './components/UnknownCode'
 import {
   qtyAt,
   receive,
@@ -183,6 +184,7 @@ function Receive({ onBack }: { onBack: () => void }) {
   const [onHand, setOnHand] = useState<number | null>(null)
   const [qty, setQty] = useState('1')
   const [draft, setDraft] = useState('')
+  const [unknownCode, setUnknownCode] = useState<string | null>(null)
   const [scanning, setScanning] = useState(false)
   const [notice, setNotice] = useState<Notice | null>(null)
   const [busy, setBusy] = useState(false)
@@ -215,6 +217,7 @@ function Receive({ onBack }: { onBack: () => void }) {
       setLocation(found[0])
       setPart(null)
       setChoices(null)
+      setUnknownCode(null)
       setDraft('')
     } catch (reason) {
       setNotice({ tone: 'err', text: reason instanceof Error ? reason.message : 'Could not find that location' })
@@ -231,15 +234,17 @@ function Receive({ onBack }: { onBack: () => void }) {
       if (found.length === 0) {
         setPart(null)
         setChoices(null)
-        setNotice({ tone: 'err', text: `${code} is not in the catalog yet` })
+        setUnknownCode(code)
         return
       }
       if (found.length > 1) {
         setPart(null)
+        setUnknownCode(null)
         setChoices(found)
         return
       }
       setChoices(null)
+      setUnknownCode(null)
       setPart(found[0])
       setQty('1')
       setDraft('')
@@ -272,6 +277,7 @@ function Receive({ onBack }: { onBack: () => void }) {
       setNotice({ tone: 'ok', text: `Received ${amount} of ${part.part_name} into ${location.code}` })
       setPart(null)
       setChoices(null)
+      setUnknownCode(null)
       setQty('1')
     } catch (reason) {
       setNotice({ tone: 'err', text: reason instanceof Error ? reason.message : 'Receive failed' })
@@ -306,6 +312,7 @@ function Receive({ onBack }: { onBack: () => void }) {
               setLocation(null)
               setPart(null)
               setChoices(null)
+              setUnknownCode(null)
             }}
           >
             Change location
@@ -349,6 +356,20 @@ function Receive({ onBack }: { onBack: () => void }) {
       >
         Scan
       </button>
+
+      {unknownCode ? (
+        <UnknownCode
+          code={unknownCode}
+          onCancel={() => setUnknownCode(null)}
+          onReady={(created) => {
+            setUnknownCode(null)
+            setChoices(null)
+            setPart(created)
+            setQty('1')
+            setDraft('')
+          }}
+        />
+      ) : null}
 
       {choices ? (
         <div className="flex flex-col gap-2">
