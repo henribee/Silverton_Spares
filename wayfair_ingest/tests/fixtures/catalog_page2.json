@@ -1,0 +1,37 @@
+{
+  "data": {
+    "supplierCatalogItems": {
+      "paginationInfo": {
+        "page": 2,
+        "pageSize": 30,
+        "hasNextPage": false,
+        "totalCount": 2
+      },
+      "supplier": {
+        "supplierId": "2603",
+        "supplierName": "Test Supplier"
+      },
+      "catalogItems": [
+        {
+          "supplierPartNumber": "PART-B",
+          "catalogItemStatus": "NOT_LIVE",
+          "url": "https://www.wayfair.com/example/part-b",
+          "marketContext": {
+            "locale": "en-US",
+            "country": "US",
+            "brand": "WF",
+            "channel": "WAYFAIR",
+            "segment": "CONSUMER"
+          },
+          "class": {
+            "classId": 4,
+            "className": "Sofas"
+          },
+          "listings": [
+            { "listingId": "L-2", "isLive": false }
+          ]
+        }
+      ]
+    }
+  }
+}
