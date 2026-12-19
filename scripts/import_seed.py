@@ -138,9 +138,9 @@ begin
     values (r.code, r.name, v_parent, r.location_type, r.barcode_value);
   end loop;
 
-  insert into products (code, name)
+  insert into products (code, name, family_name, color, size, material)
   values
-    {values(products, ['code', 'name'])};
+    {values(products, ['code', 'name', 'family_name', 'color', 'size', 'material'])};
 
   create temp table seed_parts (
     import_key text,

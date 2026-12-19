@@ -143,7 +143,7 @@ export function UnknownCode({
         <div className="flex flex-col gap-2">
           <button
             type="button"
-            className="rounded-xl bg-pine px-4 py-3 text-lg font-semibold text-paper"
+            className="rounded-xl bg-blue px-4 py-3 text-lg font-semibold text-paper"
             onClick={() => setMode('create')}
           >
             Create new part
@@ -208,7 +208,7 @@ export function UnknownCode({
           <p className="text-sm">The database assigns the Silverton SKU. This number is saved as an unverified alias.</p>
           <button
             type="submit"
-            className="rounded-xl bg-pine px-4 py-3 text-lg font-semibold text-paper disabled:opacity-60"
+            className="rounded-xl bg-blue px-4 py-3 text-lg font-semibold text-paper disabled:opacity-60"
             disabled={busy}
           >
             {busy ? 'Saving…' : 'Save part'}
@@ -236,7 +236,7 @@ export function UnknownCode({
             <button
               key={part.id}
               type="button"
-              className={`rounded-2xl border px-4 py-3 text-left ${chosen?.id === part.id ? 'border-pine bg-paper' : 'border-line'}`}
+              className={`rounded-2xl border px-4 py-3 text-left ${chosen?.id === part.id ? 'border-blue bg-paper' : 'border-line'}`}
               onClick={() => setChosen(part)}
             >
               <span className="block font-semibold">{part.name}</span>
@@ -254,7 +254,7 @@ export function UnknownCode({
               />
               <button
                 type="submit"
-                className="rounded-xl bg-pine px-4 py-3 text-lg font-semibold text-paper disabled:opacity-60"
+                className="rounded-xl bg-blue px-4 py-3 text-lg font-semibold text-paper disabled:opacity-60"
                 disabled={busy}
               >
                 {busy ? 'Saving…' : 'Save alias'}

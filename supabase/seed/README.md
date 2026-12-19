@@ -8,8 +8,8 @@ Known data goes here as CSV (UTF-8, header row). Describe known messiness below 
 | `colors.csv` | color_code (1 to 8 letters or digits), name |
 | `sizes.csv` | size_code (1 to 8 letters or digits), name |
 | `sources.csv` | name, kind (manufacturer/supplier/oem/internal/other), notes |
-| `locations.csv` | code, name, parent_code, location_type, barcode_value. One receiving row per warehouse: `location_type` `other`, `name` `Receiving`, parent is the warehouse, `barcode_value` includes the warehouse |
-| `products.csv` | code, name. Not part of the current parts load. Enter products by hand until a factory file exists. |
+| `locations.csv` | code, name, parent_code, location_type, barcode_value. `code` and `barcode_value` are the same full location, such as `SEA-A-001`. `name` is the short bin or zone text on the label, such as `A-001`. One receiving row per warehouse: `location_type` `other`, `name` `Receiving`, parent is the warehouse |
+| `products.csv` | code, name, family_name, color, size, material. Color, size, and material are free text, not the part color or size codes. Not part of the current parts load. |
 | `parts.csv` | import_key, category_code, color_code, size_code (optional), name, description, uom, reorder_point, reorder_qty, status, notes. This is the current import. |
 | `part_aliases.csv` | import_key or silverton_sku (fill one), alias_number, alias_type, source_name, verified, notes. Leave empty. Aliases are entered by hand for now. |
 | `part_fits_product.csv` | import_key or silverton_sku (fill one), product_code, assembly_letter (optional), notes. Leave empty. Fitment is entered by hand for now. |

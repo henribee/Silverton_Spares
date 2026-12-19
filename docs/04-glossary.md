@@ -6,9 +6,9 @@
 - **Alias**: Any outside number that identifies a part (manufacturer, supplier, OEM, legacy, barcode).
 - **Source**: Who issued an alias: a factory, supplier, OEM, or us.
 - **Supplier part**: A buying relationship: part + supplier + their part number + terms.
-- **Product**: A furniture product. Every variant is its own product; products share nothing except parts.
+- **Product**: A furniture product. Every variant is its own product. `family_name`, `color`, `size`, and `material` are free text on that product. They are not the part color or size codes.
 - **Fitment**: A record that a part fits a product (`part_fits_product`). May be missing or incomplete.
-- **Assembly letter**: Up to 2 letters or digits (usually a single letter) identifying the part in a product's assembly instructions. Belongs to the part-product pair; unique within a product.
+- **Assembly letter**: Up to 2 letters or digits. On a part, it is the factory letter for that part and may be blank. On a fitment row, it is the letter in that product's instructions and is unique within the product.
 - **Profile**: A user's record with a unique username (from their email), used for created_by and updated_by.
 - **System profile**: Stand-in author for imports and other changes made without a signed-in user.
 - **Movement**: One immutable record of stock changing (receive, move, issue, adjust).

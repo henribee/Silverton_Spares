@@ -2,11 +2,12 @@
 
 @theme {
   --font-sans: "Segoe UI", "Helvetica Neue", sans-serif;
-  --color-paper: #f3efe6;
+  --color-paper: #ffffff;
   --color-ink: #1c1915;
+  --color-blue: #1b4f9c;
   --color-pine: #0f6e56;
-  --color-card: #fffcf7;
-  --color-line: #e4dccf;
+  --color-card: #ffffff;
+  --color-line: #e4e4e7;
   --color-danger: #9f2d2d;
 }
 
@@ -22,4 +23,212 @@ button,
 input,
 select {
   font: inherit;
+}
+
+.scanner-view video {
+  width: 100% !important;
+  height: auto !important;
+}
+
+.label-sheet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.location-label {
+  box-sizing: border-box;
+  display: flex;
+  width: 3in;
+  height: 2in;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.12in;
+  padding: 0.12in 0.12in 0.12in 0.16in;
+  border: 1px solid var(--color-line);
+  background: white;
+  color: black;
+}
+
+.location-label-text {
+  min-width: 0;
+}
+
+.location-label-warehouse {
+  margin: 0;
+  font-size: 11pt;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.location-label-zone {
+  margin: 0.06in 0 0;
+  font-size: 22pt;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.location-label-bin {
+  margin: 0.08in 0 0;
+  font-size: 28pt;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+
+.location-label img,
+.location-label-qr {
+  width: 1.45in;
+  height: 1.45in;
+  flex: none;
+}
+
+.location-label-2x1 {
+  width: 2in;
+  height: 1in;
+  gap: 0.05in;
+  padding: 0.04in 0.05in 0.04in 0.07in;
+}
+
+.location-label-2x1 .location-label-warehouse {
+  font-size: 7pt;
+}
+
+.location-label-2x1 .location-label-zone {
+  margin-top: 0.02in;
+  font-size: 12pt;
+}
+
+.location-label-2x1 .location-label-bin {
+  margin-top: 0.02in;
+  font-size: 20pt;
+}
+
+.location-label-2x1 img,
+.location-label-2x1 .location-label-qr {
+  width: 0.84in;
+  height: 0.84in;
+}
+
+.part-label {
+  box-sizing: border-box;
+  display: flex;
+  width: 3in;
+  height: 2in;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 0.1in 0.14in;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  background: white;
+  color: black;
+  text-align: center;
+}
+
+.part-label svg {
+  width: 100%;
+  height: auto;
+  max-height: 1.15in;
+}
+
+.part-label-sku,
+.part-label-description {
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+}
+
+.part-label-sku {
+  margin: 0.06in 0 0;
+  font-size: 14pt;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+}
+
+.part-label-description {
+  margin: 0.05in 0 0;
+  font-size: 11pt;
+  font-weight: 500;
+  line-height: 1.15;
+  overflow: hidden;
+}
+
+.part-label-2x1 {
+  width: 2in;
+  height: 1in;
+  padding: 0.04in 0.08in;
+}
+
+.part-label-2x1 svg {
+  max-height: 0.48in;
+}
+
+.part-label-2x1 .part-label-sku {
+  margin-top: 0.02in;
+  font-size: 9pt;
+}
+
+.part-label-2x1 .part-label-description {
+  margin-top: 0.02in;
+  font-size: 7pt;
+}
+
+.print-copy {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: 3in 2in;
+    margin: 0;
+  }
+
+  body {
+    background: white;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+
+  .label-sheet {
+    display: block;
+  }
+
+  .location-label {
+    border: 0;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .location-label:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .print-copy {
+    display: flex;
+  }
+
+  .part-label {
+    border: 0;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .part-label:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
 }

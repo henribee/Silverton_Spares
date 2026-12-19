@@ -22,13 +22,13 @@ Priority: **MUST** (v1), **SHOULD** (v1 if time), **LATER** (after v1). Numbers 
 - REQ-095 MUST: Parts without a meaningful color use the `NON` color entry.
 
 ## Locations
-- REQ-010 MUST: Locations have a unique code and optional parent (warehouse > zone > shelf > bin).
+- REQ-010 MUST: Locations have a unique code and optional parent (warehouse > zone > bin).
 - REQ-011 MUST: Each location has a scannable QR/barcode value.
 - REQ-012 MUST: Each warehouse has one receiving location (`location_type` `other`) for stock that is on hand and has no permanent bin yet. Its label text is the name (`Receiving`) without the warehouse; `barcode_value` includes the warehouse so the scan is unique. Putaway is a move from that location to a bin.
 
 ## Stock and movements
 - REQ-020 MUST: Every stock change is recorded as a movement; stock is never edited directly.
-- REQ-021 MUST: Movement types: receive, move, issue, adjust.
+- REQ-021 MUST: Movement types: receive, move, issue, pick, adjust. `pick` removes quantity from a bin for a customer shipment and has no destination. `issue` is missing, wrong, or damaged stock.
 - REQ-022 MUST: Stock at a location cannot go negative.
 - REQ-023 MUST: Submitting the same idempotency key twice has no additional effect.
 - REQ-024 MUST: Each movement records who, when, and an optional note.
@@ -37,33 +37,35 @@ Priority: **MUST** (v1), **SHOULD** (v1 if time), **LATER** (after v1). Numbers 
 - REQ-027 MUST: Cycle count adjusts stock and requires a note.
 
 ## Scanning (phone)
-- REQ-030 MUST: PWA runs on iPhone and Android and scans using the camera.
-- REQ-031 MUST: Mode selector: Receive, Move, Issue, Count.
+- REQ-030 MUST: PWA runs on Android Chrome and iPhone Safari and scans using the camera. Android Chrome is the first phone proved. The same site is used on both.
+- REQ-031 MUST: The default screen is Find. The user searches by manufacturer number, supplier number, silverton_sku, or product name. Pick is the action on that screen: scan a bin in the user's warehouse and deduct the quantity shipped to a customer. Receive, Move, Issue, and Count remain separate modes.
 - REQ-032 MUST: Scanning any known alias or silverton_sku resolves to the canonical part.
 - REQ-033 MUST: Unknown code prompts "link to existing part" or "create new part" (choose category, color, optional size; the SKU is generated).
 - REQ-034 MUST: Quantity defaults to 1 with a quick numeric entry.
 - REQ-035 MUST: Clear success/error feedback after each scan; ready for the next.
 - REQ-036 SHOULD: Offline queue with later sync (safe via REQ-023).
 - REQ-037 SHOULD: Works with Bluetooth/USB keyboard-style scanners.
+- REQ-038 MUST: Each user has a home warehouse. Lookups show stock in every warehouse, with the home warehouse marked. The user can pick only from a bin in that warehouse. If the home warehouse has none, Pick stays unavailable and the order is passed to a warehouse that has stock.
 
 ## Purchasing
-- REQ-040 MUST: Supplier parts hold supplier part number, cost, currency, lead time, MOQ, pack size, preferred flag.
+- REQ-040 Later: Supplier parts hold supplier part number, cost, currency, lead time, MOQ, pack size, preferred flag.
 - REQ-041 MUST: Creating a supplier part creates the matching alias automatically.
 - REQ-042 LATER: Reorder suggestions from reorder point and lead time.
 
 ## Fitment (priorities to confirm)
-- REQ-050 SHOULD: Record which products a part fits. Every product, including each variant, is its own independent record; there is no inheritance between products.
+- REQ-050 SHOULD: Record which products a part fits. Every product, including each variant, is its own independent record; there is no inheritance between products. A product may store `family_name`, `color`, `size`, and `material` as free text. Those strings are not the part color or size codes.
 - REQ-051 SHOULD: Each fitment row can carry an optional assembly letter (1 or 2 characters) matching the product's assembly instructions. A letter is unique within a product.
 - REQ-052 SHOULD: Fitment data may be incomplete. No row = fit unknown; row without letter = fits, letter not yet known. Parts are fully usable without any fitment.
 - REQ-053 SHOULD: Admin can copy one product's fitment onto a product that has none, as a one-time copy.
 - REQ-054 SHOULD: Look up which part is letter X in product Y, and which products use a part.
 
-## Admin and reporting
+## Admin and reporting ("Desktop"  view)
 - REQ-060 MUST: Admin screens for parts, aliases, categories, colors, sizes, locations, sources, suppliers, products, fitment.
-- REQ-061 MUST: CSV import for parts and locations. A part row needs category, color, optional size, and name. Products, aliases, and fitment are unknown when the part arrives and are entered manually afterward. A later factory file, once its product and BOM columns are consistent, may import products, aliases, and fitment onto existing silverton_skus.
-- REQ-062 SHOULD: Print location and part labels (silverton_sku as the barcode value).
+- REQ-061 MUST: CSV import for parts, products, and locations. A part row needs category, color, optional size, and name. Products, aliases, and fitment are unknown when the part arrives and are updated afterward. A later factory file, once its product and BOM columns are consistent, may import products, aliases, and fitment onto existing silverton_skus.
+- REQ-062 SHOULD: Print one location label, or a contiguous bin range such as B-001 through B-030, at 3 in × 2 in or 2 in × 1 in: zone and bin in large type on the left, QR code on the right. The QR value is `barcode_value`. Part labels are Code 128 of the silverton_sku, one or more copies starting at 1, at the same two sizes. The barcode is centered at the top, the silverton_sku is printed under it, and the part description is under the SKU.
 - REQ-063 MUST: Movement history per part and per location.
 - REQ-064 MUST: have an admin section to set up the warehouse location and bin structure.
+- REQ-065 MUST: have fulfillment, lookup, receiving, and inventory pages. Users should be able to select the warehouse they want to view and default to their local warehouse.This is to help prevent accidental moves in other warehouses. Part lookups and inventory should be able to be queried by silverton_sku, manufacturing part or supplier part, and product to get different views of associated parts.
 
 ## Security, audit, and quality
 - REQ-070 MUST: Users sign in; movements are attributed to a user.
